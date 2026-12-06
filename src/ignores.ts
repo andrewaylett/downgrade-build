@@ -69,7 +69,7 @@ export class IgnoreStack {
             : [[], ''];
         try {
             const buf = await readFile(path.join(root, '.gitignore'));
-            const ig = ignore.default();
+            const ig = ignore();
             ig.add(buf.toString());
             stack.unshift({ ignore: ig, child: path.join(child, residual) });
             return [stack, ''];
@@ -105,7 +105,7 @@ export class IgnoreStack {
                     const ignoreFile = await readFile(
                         path.join(this.#root, name, '.gitignore'),
                     );
-                    const ig = ignore.default();
+                    const ig = ignore();
                     ig.add(ignoreFile.toString());
                     pushStack.push({ child: '.', ignore: ig });
                 } catch (error) {
