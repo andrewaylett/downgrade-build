@@ -37,5 +37,6 @@ export type PackageFile = Partial<
 
 const readFile = promisify(fs.readFile);
 
-export const PACKAGE_JSON: Promise<PackageFile> = (async () =>
-    JSON.parse((await readFile('./package.json')).toString()))();
+export const PACKAGE_JSON = JSON.parse(
+    (await readFile('./package.json')).toString(),
+) as PackageFile;

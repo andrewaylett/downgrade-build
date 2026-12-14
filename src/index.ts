@@ -21,7 +21,7 @@ import { cp, mkdir, writeFile } from 'node:fs/promises';
 import semver from 'semver';
 
 import { IgnoreStack } from './ignores.js';
-import { PACKAGE_JSON, PackageFile } from './package.js';
+import { PACKAGE_JSON, type PackageFile } from './package.js';
 
 async function* lslr(dir: string): AsyncGenerator<string> {
     const obj = await IgnoreStack.forDirectory(dir);
@@ -59,7 +59,7 @@ export async function copyProject(dir: string): Promise<void> {
     }
 }
 
-type VersionSpec = { [s: string]: string } | undefined;
+type VersionSpec = Record<string, string> | undefined;
 const strip = <T extends VersionSpec>(deps: T): T => {
     if (!deps) {
         return deps;
@@ -92,8 +92,8 @@ function markVersionAsDowngradeBuild(version: string | undefined): string {
 }
 
 export async function writePackageFile(dir: string) {
-    const packageFile = await PACKAGE_JSON;
-    const version = markVersionAsDowngradeBuild(packageFile['version']);
+    const packageFile = PACKAGE_JSON;
+    const version = markVersionAsDowngradeBuild(packageFile.version);
     const dependencies = strip(packageFile.dependencies);
     const devDependencies = strip(packageFile.devDependencies);
     const peerDependencies = strip(packageFile.peerDependencies);
