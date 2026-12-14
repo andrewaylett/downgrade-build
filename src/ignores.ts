@@ -16,16 +16,14 @@
 
 import path from 'node:path';
 import { readdir, readFile } from 'node:fs/promises';
+import { type Dirent } from 'node:fs';
 
-import ignore from 'ignore';
+import ignore, { type Ignore } from 'ignore';
 
-import type { Dirent } from 'node:fs';
-import type { Ignore } from 'ignore';
-
-type StackEntry = {
+interface StackEntry {
     child: string;
     ignore: Ignore;
-};
+}
 
 const NOT_MENTIONED = 'NOT_MENTIONED';
 const IGNORED = 'IGNORED';
@@ -135,12 +133,13 @@ export class IgnoreStack {
     }
 
     ignored(name: string): boolean {
-        type TestResult = {
+        interface TestResult {
             name: string;
             status: IgnoreStatus;
-        };
+        }
         // We work from the innermost ignore file outwards, the first
         // result found is the one we return
+        // eslint-disable-next-line unicorn/no-array-reduce -- behaviour-preserving; see follow-up
         const result = this.#stack.reduceRight(
             (previous: TestResult, current: StackEntry): TestResult => {
                 if (previous.status !== NOT_MENTIONED) {

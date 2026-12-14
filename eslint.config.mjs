@@ -3,10 +3,15 @@ import andrewaylett from 'eslint-config-andrewaylett';
 
 export default defineConfig([
     globalIgnores(['**/dist', '**/build']),
-    ...andrewaylett,
+    { files: ['**/*.ts', '**/*.mjs'] },
     {
-        rules: {
-            'jest/no-deprecated-functions': 0,
+        languageOptions: {
+            parserOptions: {
+                projectService: {
+                    allowDefaultProject: ['*.js', '*.mjs'],
+                },
+            },
         },
     },
+    andrewaylett.configs.recommendedWithTypes,
 ]);
