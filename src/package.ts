@@ -19,10 +19,7 @@ import { promisify } from 'node:util';
 
 type StringOrStringRecord = string | Record<string, string>;
 type NestedStringRecords =
-    | number
-    | boolean
-    | string
-    | { [s: string]: NestedStringRecords };
+    number | boolean | string | { [s: string]: NestedStringRecords };
 export type PackageFile = Partial<
     Record<string, NestedStringRecords> & {
         version?: string;
