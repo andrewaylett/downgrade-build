@@ -65,22 +65,20 @@ const strip = <T extends VersionSpec>(deps: T): T => {
         return deps;
     }
     return Object.fromEntries(
-        Object.entries(deps).map(
-            ([k, v]: [string, string]): [string, string] => {
-                // We need to handle non-version dependency specifiers
-                if (v.includes(':')) {
-                    if (v.startsWith('file:')) {
-                        // Fix relative path to still work
-                    }
-                    return [k, v];
+        Object.entries(deps).map(([k, v]): [string, string] => {
+            // We need to handle non-version dependency specifiers
+            if (v.includes(':')) {
+                if (v.startsWith('file:')) {
+                    // Fix relative path to still work
                 }
-                const min = semver.minVersion(v);
-                if (!min) {
-                    throw new Error(`No semver minimum for ${v}`);
-                }
-                return [k, min.format()];
-            },
-        ),
+                return [k, v];
+            }
+            const min = semver.minVersion(v);
+            if (!min) {
+                throw new Error(`No semver minimum for ${v}`);
+            }
+            return [k, min.format()];
+        }),
     ) as T;
 };
 
